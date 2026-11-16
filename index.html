@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabio Cogliati — Game Programming Portfolio</title>
+<meta name="description" content="Portfolio of Fabio Cogliati, game programmer: real-time graphics, animation and tools on Unreal Engine and proprietary engines. 24 shipped games.">
+<meta property="og:title" content="Fabio Cogliati — Game Programming Portfolio">
+<meta property="og:description" content="Real-time graphics, animation and tools on Unreal Engine and proprietary engines: MotoGP, RIDE, Supercross, Hot Wheels, Screamer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12; --bg-2:#11141b; --card:#151923; --line:#232836;
+  --text:#e9ecf2; --muted:#9aa3b2; --dim:#6b7383;
+  --accent:#ff5a1f; --accent-2:#ffb020;
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15;letter-spacing:-.02em}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:1.1rem}
+.links{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--muted);font:600 .75rem Inter;padding:6px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.flag{width:18px;height:12px;border-radius:2px;flex:none;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.lng .flag{width:30px;height:20px;border-radius:3px}
+.lang button.on{background:var(--accent);color:#fff}
+
+/* HERO */
+.hero{position:relative;padding:110px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(255,90,31,.22),transparent 60%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 80px,rgba(255,255,255,.018) 80px 82px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:700;background:linear-gradient(90deg,var(--text) 40%,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{margin-top:14px;font:500 clamp(1.1rem,2.6vw,1.5rem) "Space Grotesk";color:var(--accent)}
+.intro{display:grid;grid-template-columns:1fr 240px;gap:56px;align-items:start;margin-top:28px}
+.hero p.lead{font-size:1.3rem;line-height:1.55;color:var(--text);padding-left:18px;border-left:3px solid var(--accent)}
+.bio{margin-top:24px}
+.bio p{color:var(--muted);font-size:1.02rem;margin-bottom:14px}
+.bio p strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:.2s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#ff7340}
+.btn:not(.primary):hover{border-color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:72px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;overflow:hidden}
+.stat{background:var(--bg-2);padding:24px}
+.stat b{display:block;font:700 2.2rem "Space Grotesk";color:var(--text)}
+.stat span{color:var(--muted);font-size:.88rem}
+.gens{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);background:var(--bg-2);padding:24px;display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.gens .pt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.gens .pt h4{font:600 1rem "Space Grotesk";margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.gens .pt h4 svg{width:22px;height:22px;color:var(--accent);flex:none}
+.gens .pt>p{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.genrow{display:flex;align-items:stretch;gap:10px}
+.gen{flex:1;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.gen.cur{border-style:solid;border-color:rgba(255,90,31,.45);background:rgba(255,90,31,.06)}
+.gen .k{font:500 .66rem "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+.gen.cur .k{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:500 .72rem "JetBrains Mono";padding:3px 8px;border-radius:6px;background:var(--bg-2);border:1px solid var(--line);color:var(--text)}
+.arrow{align-self:center;color:var(--accent);font-size:1.3rem}
+
+/* SECTIONS */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.head{margin-bottom:44px}
+.head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.head .mono{color:var(--accent);display:block;margin-bottom:10px}
+
+.avatar{aspect-ratio:1;border-radius:24px;background:linear-gradient(135deg,var(--accent),#7a1fff);display:grid;place-items:center;font:700 5rem "Space Grotesk";color:#fff;position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.langs{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.lng{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.lng b{display:block;font-size:.95rem}
+.lng span{color:var(--muted);font-size:.82rem}
+
+/* CAREER — horizontal timeline */
+.tline{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.tline::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--line),var(--accent))}
+.step{position:relative;padding-top:40px}
+.step::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.step.now::before{background:var(--accent);box-shadow:0 0 0 6px rgba(255,90,31,.2)}
+.step .when{color:var(--accent)}
+.step h3{font-size:1.2rem;margin:8px 0 8px}
+.step p{color:var(--muted);font-size:.93rem}
+.step .co{color:var(--dim);font-size:.82rem;margin-top:10px}
+
+
+/* GAMES */
+.group+.group{margin-top:64px}
+.group-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.group-h h3{font-size:1.4rem}
+.group-h .mono{color:var(--accent)}
+.group-h p{color:var(--muted);font-size:.95rem;flex-basis:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.game{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,border-color .25s}
+.game:hover{transform:translateY(-4px);border-color:var(--c)}
+.cover{aspect-ratio:460/215;position:relative;background:linear-gradient(135deg,var(--c),var(--c2));display:flex;align-items:flex-end;padding:16px;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.game:hover .cover img{transform:scale(1.04)}
+.cover .series{position:relative;font:700 1.5rem "Space Grotesk";color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.35)}
+.cover .yr{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;padding:4px 10px;border-radius:999px;font:500 .72rem "JetBrains Mono";z-index:1}
+.game .body{padding:18px;display:flex;flex-direction:column;flex:1}
+.game h3{font-size:1.02rem;margin-bottom:6px}
+.game .role{color:var(--muted);font-size:.88rem}
+.engine{align-self:flex-start;margin-top:12px;font:600 .7rem "JetBrains Mono";padding:4px 9px;border-radius:6px;color:var(--accent-2);background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.3)}
+.plats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.plats span{font:500 .68rem "JetBrains Mono";padding:3px 8px;border-radius:6px;background:var(--bg-2);border:1px solid var(--line);color:var(--muted)}
+.game .foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.game .studio{color:var(--dim);font-size:.7rem}
+.game .store{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.game .store:hover{color:var(--accent);border-color:var(--accent)}
+
+/* EDUCATION */
+.edu{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+.col h3{font-size:1.05rem;margin-bottom:18px;color:var(--muted);font-weight:500}
+.item{padding:16px 0;border-top:1px solid var(--line)}
+.item .mono{color:var(--accent);font-size:.7rem}
+.item b{display:block;font-weight:600;margin:4px 0 2px}
+.item span{color:var(--muted);font-size:.9rem}
+
+/* CONTACT */
+.contact{background:linear-gradient(135deg,rgba(255,90,31,.14),rgba(122,31,255,.12));border:1px solid var(--line);border-radius:28px;padding:64px;text-align:center}
+.contact h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:14px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 32px}
+.contact .cta{justify-content:center}
+.btn.copy{cursor:pointer;background:none;color:var(--text);font-family:Inter}
+.btn.copy svg{width:16px;height:16px}
+.btn.copy.done{border-color:#2ad06a;color:#2ad06a}
+footer{padding:40px 0;color:var(--dim);font-size:.85rem;text-align:center}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .links{display:none}
+  .stats{grid-template-columns:1fr}
+  .intro{grid-template-columns:1fr;gap:32px}
+  .avatar{max-width:160px;grid-row:1;font-size:3.5rem}
+  .edu,.gens{grid-template-columns:1fr}
+  .genrow{flex-direction:column}
+  .arrow{transform:rotate(90deg)}
+  .tline{grid-template-columns:1fr;gap:28px;padding-left:36px}
+  .tline::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--line),var(--accent))}
+  .step{padding-top:0}
+  .step::before{left:-36px}
+  .contact{padding:40px 20px}
+}
+@media (max-width:480px){.wrap{padding:0 16px}.hero{padding:72px 0 64px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Fabio Cogliati</a>
+    <div class="links">
+      <a href="#about" data-i18n="nav_about"></a>
+      <a href="#career" data-i18n="nav_career"></a>
+      <a href="#games" data-i18n="nav_games"></a>
+      <a href="#contact" data-i18n="nav_contact"></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-label="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc1"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="gbt1"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#gbc1)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbt1)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button>
+      <button data-lang="it" aria-label="Italiano"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg>IT</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="about">
+  <div class="wrap">
+    <div class="eyebrow mono" data-i18n="hero_k"></div>
+    <h1>Fabio Cogliati</h1>
+    <div class="role" data-i18n="hero_role"></div>
+    <div class="intro">
+      <div>
+        <p class="lead" data-i18n="hero_lead"></p>
+        <div class="bio">
+          <p data-i18n="about_p1"></p>
+          <p data-i18n="about_p2"></p>
+          <p data-i18n="about_p3"></p>
+        </div>
+        <div class="langs">
+          <div class="lng"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg><div><b data-i18n="l_it"></b><span data-i18n="l_it_lvl"></span></div></div>
+          <div class="lng"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc2"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="gbt2"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#gbc2)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gbt2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><div><b data-i18n="l_en"></b><span data-i18n="l_en_lvl"></span></div></div>
+        </div>
+        <div class="cta">
+          <a href="#games" class="btn primary" data-i18n="cta_games"></a>
+          <a href="#contact" class="btn" data-i18n="cta_contact"></a>
+        </div>
+      </div>
+      <!-- FOTO: metti foto.jpg accanto a index.html e togli il commento qui sotto -->
+      <div class="avatar">FC<!-- <img src="foto.jpg" alt="Fabio Cogliati"> --></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="n-rd"></b><span data-i18n="st_rd"></span></div>
+      <div class="stat"><b id="n-prod"></b><span data-i18n="st_prod"></span></div>
+      <div class="stat"><b>10+</b><span data-i18n="st_years"></span></div>
+    </div>
+    <div class="gens">
+      <div class="pt">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.96 3.43l-.75 5.3A2.6 2.6 0 0 0 4.56 16.7c.7 0 1.36-.3 1.82-.82L8.5 13.5h7l2.12 2.38c.46.52 1.12.82 1.82.82a2.6 2.6 0 0 0 2.57-2.97l-.75-5.3A4 4 0 0 0 17.3 5Z"/></svg><span data-i18n="gen_t"></span></h4>
+        <p data-i18n="gen_d"></p>
+        <div class="genrow">
+          <div class="gen"><span class="k" data-i18n="gen_prev"></span><div class="chips"><span>PS4</span><span>Xbox One</span><span>Switch</span></div></div>
+          <div class="arrow">&rarr;</div>
+          <div class="gen cur"><span class="k" data-i18n="gen_cur"></span><div class="chips"><span>PS5</span><span>Xbox Series X|S</span><span>Switch 2</span></div></div>
+        </div>
+      </div>
+      <div class="pt">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="pc_t"></span></h4>
+        <p data-i18n="pc_d"></p>
+        <div class="chips"><span>PC</span><span>Stadia</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="career">
+  <div class="wrap">
+    <div class="head"><span class="mono" data-i18n="career_k"></span><h2 data-i18n="career_t"></h2></div>
+    <div class="tline" id="tline"></div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap">
+    <div class="head"><span class="mono" data-i18n="games_k"></span><h2 data-i18n="games_t"></h2></div>
+    <div id="grid"></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="head"><span class="mono" data-i18n="edu_k"></span><h2 data-i18n="edu_t"></h2></div>
+    <div class="edu" id="edu"></div>
+  </div>
+</section>
+
+<section id="contact" style="border:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2 data-i18n="ct_t"></h2>
+      <p data-i18n="ct_p"></p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:fabiocogliati0@gmail.com">✉ fabiocogliati0@gmail.com</a>
+        <button class="btn copy" id="copy-mail" type="button" data-mail="fabiocogliati0@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="copy"></span></button>
+        <!-- LINKEDIN: togli il commento e metti il tuo link
+        <a class="btn" href="https://www.linkedin.com/in/TUO-PROFILO" target="_blank" rel="noopener">LinkedIn ↗</a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Fabio Cogliati · <span data-i18n="ft"></span></footer>
+
+<script>
+// ================= GIOCHI =================
+// img: copertina (header ufficiale Steam). steam: id della pagina Steam. e: engine (prop | ue4 | ue5)
+const STEAM_IMG = id => `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg`;
+const ENGINES = {prop:"Proprietary engine|Engine proprietario", ue4:"Unreal Engine 4", ue5:"Unreal Engine 5"};
+// c = colore del bordo al passaggio del mouse (e dello sfondo se manca la copertina)
+const SERIES = {
+  motogp:{c:"#e10600",c2:"#4a0000"},     ride:{c:"#1f7bff",c2:"#06204d"},
+  supercross:{c:"#2ad06a",c2:"#043a1c"}, mx:{c:"#00b8d9",c2:"#003340"},
+  hotwheels:{c:"#ff7a00",c2:"#5a2400"},  screamer:{c:"#8b5cf6",c2:"#1e1240"},
+  monsterjam:{c:"#ffc400",c2:"#4a3800"}, loeb:{c:"#c0662a",c2:"#3d1c05"},
+  ducati:{c:"#cc0000",c2:"#3a0000"}
+};
+const GAMES = [
+  {t:"Hot Wheels Infinite Rush", y:2026, e:"ue5", p:"PC,PS5,Xbox Series X|S,Switch 2", r:"Head of Game Programming", s:"hotwheels", steam:2821390, img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2821390/fcc8da12187b981034dd54170d47b45db8e22b8e/header.jpg"},
+  {t:"MotoGP 26", y:2026, e:"ue5", p:"PC,PS5,Xbox Series X|S,Switch,Switch 2", r:"Senior Game Engineering and Tools Programmer", s:"motogp", steam:3875050, img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3875050/b53a48a0eb23496725d62cd610096ce95a8491f1/header.jpg"},
+  {t:"Screamer", y:2026, e:"ue5", p:"PC,PS5,Xbox Series X|S", r:"Senior Game Engineering and Tools Programmer", s:"screamer", steam:2814990, img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814990/f4fba3a1edca44fbb2bd86c80340eb3de854102b/header.jpg"},
+  {t:"RIDE 6", y:2026, e:"ue5", p:"PC,PS5,Xbox Series X|S", r:"Senior Game Engineering and Tools Programmer", s:"ride", steam:2815070, img:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2815070/4be2d85724afab7ccd40187b0d920dd03754991b/header.jpg"},
+  {t:"MotoGP 25", y:2025, e:"ue5", p:"PC,PS5,Xbox Series X|S,Switch", r:"Senior Game Engineering and Tools Programmer", s:"motogp", steam:3077390},
+  {t:"Monster Energy Supercross 25", y:2025, e:"ue5", p:"PC,PS5,Xbox Series X|S", r:"Senior Game Engineering and Tools Programmer", s:"supercross", steam:2581370},
+  {t:"Monster Jam Showdown", y:2024, e:"ue5", p:"PC,PS4,PS5,Xbox One,Xbox Series X|S,Switch", r:"Game Engineering and Tools Programmer", s:"monsterjam", steam:2350280},
+  {t:"MotoGP 24", y:2024, e:"ue4", p:"PC,PS4,PS5,Xbox One,Xbox Series X|S,Switch", r:"Game Engineering and Tools Programmer", s:"motogp", steam:2581700},
+  {t:"Hot Wheels Unleashed 2 – Turbocharged", y:2023, e:"ue4", p:"PC,PS4,PS5,Xbox One,Xbox Series X|S,Switch", r:"Game Engineering and Tools Programmer", s:"hotwheels", steam:2051120},
+  {t:"RIDE 5", y:2023, e:"ue4", p:"PC,PS5,Xbox Series X|S", r:"Game Engineering and Tools Programmer", s:"ride", steam:1650010},
+  {t:"MotoGP 23", y:2023, e:"ue4", p:"PC,PS4,PS5,Xbox One,Xbox Series X|S,Switch", r:"Game Engineering and Tools Programmer", s:"motogp", steam:2100160},
+  {t:"MotoGP 22", y:2022, e:"ue4", p:"PC,PS4,PS5,Xbox One,Xbox Series X|S,Switch", r:"Senior Graphics Programmer", s:"motogp", steam:1710580},
+  {t:"MotoGP 21", y:2021, e:"ue4", p:"PC,PS4,PS5,Xbox One,Xbox Series X|S,Switch,Stadia", r:"Graphics Programmer", s:"motogp", steam:1447000},
+  {t:"Monster Energy Supercross 4", y:2021, e:"ue4", p:"PC,PS4,PS5,Xbox One,Xbox Series X|S,Stadia", r:"Additional Programmer", s:"supercross", steam:1304340},
+  {t:"MotoGP 20", y:2020, e:"ue4", p:"PC,PS4,Xbox One,Switch,Stadia", r:"Graphics Programmer", s:"motogp", steam:1161490},
+  {t:"MotoGP 19", y:2019, e:"ue4", p:"PC,PS4,Xbox One,Switch", r:"Graphics Programmer", s:"motogp", steam:984780},
+  {t:"Monster Energy Supercross 2", y:2019, e:"ue4", p:"PC,PS4,Xbox One,Switch", r:"Graphics Programmer", s:"supercross", steam:882020},
+  {t:"RIDE 3", y:2018, e:"ue4", p:"PC,PS4,Xbox One", r:"Graphics Programmer", s:"ride", steam:759740},
+  {t:"MotoGP 17", y:2017, e:"prop", p:"PC,PS4,Xbox One", r:"Graphics Programmer", s:"motogp", steam:561610},
+  {t:"Valentino Rossi The Game", y:2016, e:"prop", p:"PC,PS4,Xbox One", r:"Junior Graphics Programmer", s:"motogp", steam:438430},
+  {t:"Ride 2", y:2016, e:"prop", p:"PC,PS4,Xbox One", r:"Junior Graphics Programmer", s:"ride", steam:477770},
+  {t:"Ducati – 90th Anniversary", y:2016, e:"prop", p:"PC,PS4,Xbox One", r:"Junior Graphics Programmer", s:"ducati", steam:456780},
+  {t:"MXGP2 – The Official Motocross Videogame", y:2016, e:"prop", p:"PC,PS4,Xbox One", r:"Junior Graphics Programmer", s:"mx", steam:400800},
+  {t:"Sébastien Loeb Rally EVO", y:2016, e:"prop", p:"PC,PS4,Xbox One", r:"Junior Graphics Programmer", s:"loeb", steam:355060}
+];
+const isRD = g => /Game Engineering|Head of/.test(g.r);
+const GROUPS = [
+  {key:"rd", test:isRD, years:"2022 — present|2022 — oggi",
+   en:{t:"Cross-project · R&D · Management", d:"Roles spanning multiple projects: R&D tools and systems for animation and graphics, training and hiring programmers and, since 2026, leading the programming department."},
+   it:{t:"Cross-project · R&D · Management", d:"Ruoli trasversali ai progetti: tool e sistemi R&D per animazione e grafica, formazione e selezione dei programmatori e, dal 2026, la guida del reparto di programmazione."}},
+  {key:"prod", test:g=>!isRD(g), years:"2015 — 2022",
+   en:{t:"Production · Graphics / Animation Programmer", d:"Inside the project teams, working on everything related to computer graphics and animation: visual effects, materials and shaders, Material Editor extensions, particle systems (Cascade and Niagara), animation systems and cutscenes, and CPU/GPU performance on every target platform."},
+   it:{t:"Produzione · Graphics / Animation Programmer", d:"Nei team di progetto, su tutto ciò che riguarda computer grafica e animazione: effetti grafici, materiali e shader, estensioni del Material Editor, particellari (Cascade e Niagara), sistemi di animazione e cutscene, e performance CPU/GPU su tutte le piattaforme."}}
+];
+
+// ================= CARRIERA (solo Milestone) =================
+const CAREER = [
+  {when:"2015 — 2022", role:"Graphics / Animation Programmer",
+   en:"Junior to Senior. Graphics, materials, VFX, animation and cutscenes on a proprietary engine and Unreal Engine 4.",
+   it:"Da Junior a Senior. Grafica, materiali, VFX, animazione e cutscene su engine proprietario e Unreal Engine 4."},
+  {when:"2022 — 2026", role:"Game Engineering & Tools Programmer",
+   en:"Regular to Senior. R&D, cross-project: animation and graphics tools, cutscene and take recorder systems, training and hiring.",
+   it:"Da Regular a Senior. R&D, trasversale ai progetti: tool per animazione e grafica, sistemi per cutscene e take recorder, formazione e selezione."},
+  {when:"2026 — ", now:true, role:"Head of Game Programming",
+   en:"Leading the programming department: allocating programmers across projects and growing the team.",
+   it:"Guida del reparto di programmazione: allocazione dei programmatori sui progetti e crescita del team."}
+];
+
+// ================= FORMAZIONE =================
+const EDU = [
+  {en:"Education", it:"Studi", items:[
+    {y:"2014 — 2015", b:"Master in Game Computer Development", s:"University of Verona|Università degli Studi di Verona"},
+    {y:"2012 — 2013", b:"Internship · C++ ray tracing renderer|Tirocinio · motore di rendering ray tracing in C++", s:"Imaging and Vision Laboratory · University of Milano-Bicocca|Imaging and Vision Laboratory · Università di Milano-Bicocca"},
+    {y:"2009 — 2013", b:"BSc in Computer Science|Laurea triennale in Informatica", s:"University of Milano-Bicocca|Università degli Studi di Milano-Bicocca"},
+    {y:"2005 — 2009", b:"Technical diploma in Computer Science|Diploma di Perito Informatico", s:"ITIS Bernocchi · Legnano"}]},
+  {en:"Events attended", it:"Eventi a cui ho partecipato", items:[
+    {y:"2026", b:"Codemotion AI & Tech Conference", s:"Milan|Milano"},
+    {y:"2025", b:"Unreal Fest Stockholm", s:"Stockholm|Stoccolma"},
+    {y:"2024", b:"Unreal Fest Prague", s:"Prague|Praga"}]}
+];
+
+// ================= TESTI =================
+const T = {
+  en:{nav_about:"About",nav_career:"Career",nav_games:"Games",nav_contact:"Contact",
+    hero_k:"Game programming portfolio",
+    hero_role:"Game Programmer · Real-time Graphics, Animation & Tools",
+    hero_lead:"Game programmer with over ten years in the industry, working on real-time graphics, animation and tools, on Unreal Engine and proprietary engines. This is a collection of the games I've helped ship.",
+    cta_games:"See the games →",cta_contact:"Get in touch",
+    st_rd:"games in cross-project, R&D or management roles",st_prod:"games in production roles",st_years:"years in the industry",
+    gen_t:"Two console generations",gen_d:"Multiplatform titles shipped across two hardware generations.",gen_prev:"Previous gen",gen_cur:"Current gen",
+    pc_t:"Beyond consoles",pc_d:"Windows PC and cloud gaming.",
+    about_p1:"Since 2015 I've been at <strong>Milestone</strong>, working on officially licensed racing games such as <strong>MotoGP</strong>, <strong>RIDE</strong>, <strong>Supercross</strong>, <strong>Hot Wheels</strong> and <strong>Screamer</strong>.",
+    about_p2:"I started as a <strong>Graphics / Animation Programmer</strong>, working on visual effects, materials, animation systems, cutscenes and performance on a proprietary engine and Unreal Engine. I then moved to R&D as a <strong>Game Engineering & Tools Programmer</strong>, building animation and graphics tools and training new programmers.",
+    about_p3:"Since May 2026 I've been <strong>Head of Game Programming</strong>, organizing how programmers are allocated across projects and leading the technical and personal growth of the department.",
+    l_it:"Italian",l_it_lvl:"Native",l_en:"English",l_en_lvl:"Professional working proficiency",
+    career_k:"Career",career_t:"My path so far",
+    games_k:"Games",games_t:"Games I've worked on",gcount:"games",steam:"Steam ↗",
+    edu_k:"Education",edu_t:"Education",
+    ct_t:"Get in touch",ct_p:"Game development, the tech behind it, or anything else on your mind: I'm always happy to chat. Drop me a line.",copy:"Copy email",copied:"Copied!",
+    ft:"Cover art and trademarks belong to their respective owners."},
+  it:{nav_about:"Chi sono",nav_career:"Carriera",nav_games:"Giochi",nav_contact:"Contatti",
+    hero_k:"Game programming portfolio",
+    hero_role:"Game Programmer · Grafica real-time, animazione e tool",
+    hero_lead:"Programmatore di videogiochi con oltre dieci anni di esperienza tra grafica real-time, animazione e tool, su Unreal Engine ed engine proprietari. Qui raccolgo i giochi a cui ho contribuito.",
+    cta_games:"Guarda i giochi →",cta_contact:"Scrivimi",
+    st_rd:"giochi in ruoli cross-project, R&D o management",st_prod:"giochi in ruoli di produzione",st_years:"anni nell'industria",
+    gen_t:"Due generazioni di console",gen_d:"Titoli multipiattaforma pubblicati su due generazioni hardware.",gen_prev:"Generazione precedente",gen_cur:"Generazione attuale",
+    pc_t:"Oltre le console",pc_d:"PC Windows e cloud gaming.",
+    about_p1:"Dal 2015 lavoro in <strong>Milestone</strong> su giochi racing ufficiali come <strong>MotoGP</strong>, <strong>RIDE</strong>, <strong>Supercross</strong>, <strong>Hot Wheels</strong> e <strong>Screamer</strong>.",
+    about_p2:"Ho iniziato come <strong>Graphics / Animation Programmer</strong>, tra effetti grafici, materiali, sistemi di animazione, cutscene e performance su engine proprietario e Unreal Engine. Poi sono passato al reparto R&D come <strong>Game Engineering & Tools Programmer</strong>, sviluppando tool per animazione e grafica e formando i nuovi programmatori.",
+    about_p3:"Da maggio 2026 sono <strong>Head of Game Programming</strong>: organizzo il lavoro dei programmatori sui progetti e mi occupo della crescita tecnica e umana del reparto.",
+    l_it:"Italiano",l_it_lvl:"Madrelingua",l_en:"Inglese",l_en_lvl:"Conoscenza lavorativa professionale",
+    career_k:"Carriera",career_t:"Il mio percorso",
+    games_k:"Giochi",games_t:"Titoli a cui ho lavorato",gcount:"giochi",steam:"Steam ↗",
+    edu_k:"Formazione",edu_t:"Formazione",
+    ct_t:"Scrivimi",ct_p:"Sviluppo di videogiochi, la tecnologia che c'è dietro o qualsiasi altra cosa: mi fa sempre piacere fare due chiacchiere.",copy:"Copia email",copied:"Copiata!",
+    ft:"Copertine e marchi appartengono ai rispettivi proprietari."}
+};
+
+// ================= RENDER =================
+let lang = "en";
+try{ lang = localStorage.getItem("lang") || "en"; }catch(e){}
+if(!T[lang]) lang = "en";
+const tr = s => s.includes("|") ? s.split("|")[lang==="en"?0:1] : s;
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+function card(x){
+  const s = SERIES[x.s], img = x.img || STEAM_IMG(x.steam);
+  return `<article class="game" style="--c:${s.c};--c2:${s.c2}">
+    <div class="cover"><span class="series">${esc(x.t)}</span>
+      <img src="${img}" alt="${esc(x.t)}" loading="lazy" onerror="this.remove()"><span class="yr">${x.y}</span></div>
+    <div class="body"><h3>${esc(x.t)}</h3><div class="role">${esc(x.r)}</div>
+      <span class="engine">${tr(ENGINES[x.e])}</span>
+      <div class="plats">${x.p.split(",").map(p=>`<span>${p}</span>`).join("")}</div>
+      <div class="foot"><span class="studio mono">Milestone</span>
+      ${x.steam?`<a class="store" href="https://store.steampowered.com/app/${x.steam}/" target="_blank" rel="noopener">${T[lang].steam}</a>`:""}</div></div>
+  </article>`;
+}
+function renderGames(){
+  document.getElementById("grid").innerHTML = GROUPS.map(g=>{
+    const list = GAMES.filter(g.test);
+    return `<div class="group">
+      <div class="group-h"><h3>${g[lang].t}</h3><span class="mono">${tr(g.years)} · ${list.length} ${T[lang].gcount}</span><p>${g[lang].d}</p></div>
+      <div class="grid">${list.map(card).join("")}</div></div>`;
+  }).join("");
+  document.getElementById("n-rd").textContent = GAMES.filter(isRD).length;
+  document.getElementById("n-prod").textContent = GAMES.filter(g=>!isRD(g)).length;
+}
+function renderCareer(){
+  document.getElementById("tline").innerHTML = CAREER.map(c=>`
+    <div class="step${c.now?" now":""}"><div class="when mono">${c.when}${c.now?(lang==="en"?"present":"oggi"):""}</div>
+      <h3>${c.role}</h3><p>${c[lang]}</p><div class="co">Milestone · Milano</div></div>`).join("");
+}
+function renderEdu(){
+  document.getElementById("edu").innerHTML = EDU.map(c=>`
+    <div class="col"><h3>${c[lang]}</h3>${c.items.map(i=>`
+      <div class="item"><span class="mono">${i.y}</span><b>${tr(i.b)}</b>${i.s?`<span>${tr(i.s)}</span>`:""}</div>`).join("")}</div>`).join("");
+}
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  try{ localStorage.setItem("lang", l); }catch(e){}
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=T[l][el.dataset.i18n]; if(v) el.innerHTML=v; });
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===l));
+  renderGames(); renderCareer(); renderEdu();
+}
+document.querySelector(".lang").addEventListener("click",e=>{ if(e.target.dataset.lang) setLang(e.target.dataset.lang); });
+document.getElementById("y").textContent = new Date().getFullYear();
+document.getElementById("copy-mail").addEventListener("click", async e=>{
+  const btn = e.currentTarget, mail = btn.dataset.mail, label = btn.querySelector("span");
+  let ok = false;
+  try{ await navigator.clipboard.writeText(mail); ok = true; }
+  catch(err){
+    try{
+      const ta = document.createElement("textarea");
+      ta.value = mail; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
+    }catch(err2){}
+  }
+  if(!ok) return;
+  btn.classList.add("done"); label.textContent = T[lang].copied;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(()=>{ btn.classList.remove("done"); label.textContent = T[lang].copy; }, 2000);
+});
+setLang(lang);
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
